@@ -216,6 +216,12 @@ img{max-width:100%}
 .socials a:hover{background:var(--primary);color:#fff;transform:translateY(-3px)}
 .footer__bottom{border-top:1px solid var(--border);padding:1.2rem 0;text-align:center;color:var(--muted);font-size:.85rem}
 
+.btn--google{background:#fff;color:#1f2937;border:1px solid #e5e7eb;margin-bottom:1.1rem}
+.btn--google:hover{background:#f3f4f6;transform:translateY(-2px)}
+.btn--google svg{width:20px;height:20px;flex-shrink:0}
+.divider{display:flex;align-items:center;gap:.8rem;color:var(--muted);font-size:.82rem;margin:0 0 1.1rem}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
+
 /* ====== ريسبونسيف ====== */
 @media(max-width:960px){
   .hero__grid,.about-grid,.contact-grid{grid-template-columns:1fr}
@@ -433,7 +439,10 @@ function authErr(e){
     'auth/invalid-email':'❌ البريد الإلكتروني غير صحيح.',
     'auth/weak-password':'❌ كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل.',
     'auth/too-many-requests':'⏳ محاولات كتير، استنى شوية وجرّب تاني.',
-    'auth/network-request-failed':'📡 مشكلة في الاتصال بالإنترنت.'
+    'auth/network-request-failed':'📡 مشكلة في الاتصال بالإنترنت.',
+    'auth/popup-blocked':'❌ المتصفح منع النافذة. اسمح بالنوافذ المنبثقة وجرّب تاني.',
+    'auth/unauthorized-domain':'❌ الدومين ده مش مفعّل في Firebase بعد.',
+    'auth/operation-not-allowed':'❌ تسجيل جوجل مش مفعّل في Firebase بعد.'
   };
   return m[e&&e.code]||'❌ حصلت مشكلة، حاول تاني بعد شوية.';
 }
@@ -674,6 +683,8 @@ function pageLogin(){
       <h2>👋 أهلاً بعودتك</h2>
       <p class="sub">سجّل دخولك وكمّل من حيث توقفت</p>
       <div class="form-msg" id="formMsg"></div>
+      <button type="button" class="btn btn--google btn--block" onclick="googleLogin(this)"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>المتابعة بحساب جوجل</button>
+      <div class="divider"><span>أو بالإيميل</span></div>
       <form id="loginForm" novalidate>
         <div class="field"><label>البريد الإلكتروني</label><input type="email" name="email" placeholder="you@example.com"><div class="err">أدخل بريد إلكتروني صحيح</div></div>
         <div class="field"><label>كلمة المرور</label><input type="password" name="password" placeholder="••••••••"><div class="err">أدخل كلمة المرور</div></div>
@@ -691,6 +702,8 @@ function pageRegister(){
       <h2>🚀 انضم لـ Asker Academy</h2>
       <p class="sub">حسابك المجاني بياخد أقل من دقيقة</p>
       <div class="form-msg" id="formMsg"></div>
+      <button type="button" class="btn btn--google btn--block" onclick="googleLogin(this)"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>المتابعة بحساب جوجل</button>
+      <div class="divider"><span>أو بالإيميل</span></div>
       <form id="regForm" novalidate>
         <div class="field"><label>الاسم الكامل</label><input type="text" name="name" placeholder="مثال: أحمد محمد"><div class="err">أدخل اسمك (حرفين على الأقل)</div></div>
         <div class="field"><label>البريد الإلكتروني</label><input type="email" name="email" placeholder="you@example.com"><div class="err">أدخل بريد إلكتروني صحيح</div></div>
@@ -705,6 +718,20 @@ function pageRegister(){
 
 const emailOk = e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function markValidity(input,ok){ input.closest('.field').classList.toggle('invalid',!ok); return ok; }
+
+async function googleLogin(btn){
+  if(needFb()) return;
+  btn.disabled=true;
+  try{
+    await fb.google();
+    renderAuthArea(); toast(`أهلاً بيك يا ${AUTH.user.name.split(' ')[0]}! 👋`);
+    location.hash='#/dashboard'; route();
+  }catch(err){
+    if(err && err.code!=='auth/popup-closed-by-user' && err.code!=='auth/cancelled-popup-request'){
+      const msg=$('#formMsg'); msg.className='form-msg bad'; msg.textContent=authErr(err);
+    }
+  }finally{ btn.disabled=false; }
+}
 
 function bindLogin(){
   $('#loginForm').addEventListener('submit',async e=>{
@@ -948,7 +975,7 @@ setTimeout(()=>{ if(!AUTH.ready){ AUTH.ready=true; route(); } },7000);
 <!-- ===== Firebase ===== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -990,6 +1017,20 @@ window.fb = {
     busy = true;
     try{ const c = await signInWithEmailAndPassword(auth,email,pass); await loadUser(c.user); }
     finally { busy = false; }
+  },
+  async google(){
+    busy = true;
+    try{
+      const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+      const u = cred.user;
+      let exists = false;
+      try{ exists = (await getDoc(doc(db,'users',u.uid))).exists(); }catch(e){}
+      if(!exists){
+        const joined = new Date().toISOString().slice(0,10);
+        await setDoc(doc(db,'users',u.uid),{ name:(u.displayName || u.email.split('@')[0]), email:u.email, joined, enrollments:[] });
+      }
+      await loadUser(u);
+    } finally { busy = false; }
   },
   logout(){ return signOut(auth); },
   saveEnroll(uid,list){ return setDoc(doc(db,'users',uid),{ enrollments:list },{ merge:true }); },
