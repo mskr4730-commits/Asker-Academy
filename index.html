@@ -222,6 +222,27 @@ img{max-width:100%}
 .divider{display:flex;align-items:center;gap:.8rem;color:var(--muted);font-size:.82rem;margin:0 0 1.1rem}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
 
+/* ====== صفحة الدرس ====== */
+.lesson-page{max-width:820px}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem;font-size:.88rem;color:var(--muted)}
+.lesson-top a{color:var(--primary);font-weight:700}
+.lesson-page h1{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;margin-bottom:1.2rem}
+.video{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--border);margin-bottom:1.6rem}
+.video iframe{width:100%;height:100%;border:0}
+.video--empty{display:grid;place-items:center;color:var(--muted);font-size:.95rem}
+.lesson-body h3{font-size:1.15rem;margin:1.6rem 0 .6rem}
+.lesson-body p{color:var(--text);margin-bottom:1rem}
+.lesson-body ul{padding-inline-start:1.4rem;margin-bottom:1rem;color:var(--text)}
+.lesson-body li{margin-bottom:.45rem}
+.lesson-body code{direction:ltr;unicode-bidi:isolate;background:rgba(14,165,233,.12);color:#7dd3fc;padding:.08rem .4rem;border-radius:6px;font-family:Consolas,monospace;font-size:.88em}
+.lesson-body pre{direction:ltr;text-align:left;background:#0a0f1d;border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;overflow-x:auto;margin:0 0 1.2rem;line-height:1.7}
+.lesson-body pre code{background:none;padding:0;font-size:.85rem;color:#7dd3fc}
+.note{border-radius:12px;padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.93rem}
+.note--tip{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3)}
+.note--task{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3)}
+.lesson-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--border)}
+a.lesson-check{color:var(--text)}
+
 /* ====== ريسبونسيف ====== */
 @media(max-width:960px){
   .hero__grid,.about-grid,.contact-grid{grid-template-columns:1fr}
@@ -420,16 +441,245 @@ const FAQS = [
 ];
 </script>
 
+<!-- ===== lessons ===== -->
+<script>
+/* محتوى الدروس. video: ضع رابط يوتيوب أو الـ ID الخاص بالفيديو بين علامتي التنصيص. */
+/* أنواع الكتل: h عنوان فرعي، p فقرة، ul قائمة، code كود، tip نصيحة، task تمرين. {{نص}} = كود داخل السطر */
+const LESSONS = {
+1: [
+{ video:'', blocks:[
+ ['p',`عندما تكتب عنوان موقع في المتصفح وتضغط Enter، تحدث في ثوانٍ معدودة سلسلة من الخطوات خلف الكواليس. فهمها هو أساس كل ما سنتعلمه بعد ذلك.`],
+ ['h',`ماذا يحدث عند فتح موقع؟`],
+ ['ul',[`المتصفح (Browser) يسأل خدمة DNS عن عنوان IP الخاص باسم الموقع مثل example.com.`,`يرسل المتصفح طلباً (Request) عبر بروتوكول HTTP أو HTTPS إلى الخادم (Server) صاحب هذا العنوان.`,`الخادم يرد (Response) بملفات الموقع: HTML وCSS وJavaScript وصور.`,`المتصفح يقرأ الملفات ويعرض الصفحة أمامك.`]],
+ ['h',`ثلاث لغات لكل موقع`],
+ ['ul',[`{{HTML}}: هيكل الصفحة ومحتواها (عناوين، فقرات، صور).`,`{{CSS}}: الشكل والتصميم (ألوان، خطوط، أماكن العناصر).`,`{{JavaScript}}: التفاعل والحركة (أزرار، قوائم، نماذج ذكية).`]],
+ ['p',`تخيّل الموقع بيتاً: HTML هو الجدران والغرف، وCSS هو الدهان والديكور، وJavaScript هو الكهرباء التي تجعل الأشياء تعمل.`],
+ ['h',`أدواتك للبدء`],
+ ['ul',[`محرر أكواد: يفضّل Visual Studio Code (مجاني).`,`متصفح حديث مثل Chrome أو Edge.`,`لا تحتاج أي شيء آخر لبدء HTML وCSS.`]],
+ ['tip',`اضغط F12 في أي موقع لفتح أدوات المطوّر. تبويب Elements يعرض كود الصفحة، وتقدر تجرّب التعديل عليه مباشرة.`],
+ ['task',`افتح أي موقع، واضغط F12، واختر تبويب Elements، وغيّر نص أي عنوان بالنقر المزدوج عليه. بعد تحديث الصفحة سيعود كل شيء كما كان. فكّر: لماذا؟ (لأن التعديل حدث على نسختك أنت فقط من الصفحة.)`]
+]},
+{ video:'', blocks:[
+ ['p',`ملف HTML يتكوّن من عناصر (Elements) تُكتب بين أقواس مثل {{<p>}}. هذه أصغر صفحة صحيحة:`],
+ ['code',`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحتي الأولى</title>
+</head>
+<body>
+  <h1>مرحباً بالعالم</h1>
+  <p>هذه أول فقرة لي.</p>
+</body>
+</html>`],
+ ['p',`قسم {{head}} فيه معلومات عن الصفحة (العنوان، الترميز)، وقسم {{body}} فيه كل ما يظهر للزائر.`],
+ ['h',`أهم العناصر`],
+ ['ul',[`{{<h1>}} إلى {{<h6>}}: عناوين. استخدم {{h1}} واحداً فقط في الصفحة.`,`{{<p>}}: فقرة نصية.`,`{{<a href="...">}}: رابط.`,`{{<img src="..." alt="...">}}: صورة، وخاصية {{alt}} مهمة لسهولة الوصول ولمحركات البحث.`,`{{<ul>}} و{{<ol>}} مع {{<li>}}: قوائم نقطية ومرقمة.`]],
+ ['code',`<a href="https://example.com" target="_blank">زيارة الموقع</a>
+<img src="logo.png" alt="شعار الموقع" width="120">
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+</ul>`],
+ ['h',`العناصر الدلالية (Semantic)`],
+ ['p',`بدل أن تضع كل شيء في {{div}}، استخدم عناصر تعبّر عن معناها. هذا يجعل الكود أوضح للمطورين ولمحركات البحث:`],
+ ['code',`<header>رأس الصفحة</header>
+<nav>روابط التنقل</nav>
+<main>
+  <section>قسم</section>
+  <article>مقال</article>
+</main>
+<footer>تذييل الصفحة</footer>`],
+ ['tip',`اكتب الكود بمسافات منظمة (indentation). الكود المرتب أسهل في القراءة وفي اكتشاف الأخطاء.`],
+ ['task',`أنشئ ملف index.html لصفحة تعريفية عنك: عنوان رئيسي، صورة، فقرة عن هواياتك، قائمة بمهاراتك، ورابط لحسابك على أي منصة.`]
+]},
+{ video:'', blocks:[
+ ['p',`النماذج (Forms) هي الطريقة التي تجمع بها بيانات من الزائر، مثل التسجيل أو التواصل:`],
+ ['code',`<form action="/send" method="post">
+  <label for="name">الاسم</label>
+  <input type="text" id="name" name="name" required>
+
+  <label for="email">البريد الإلكتروني</label>
+  <input type="email" id="email" name="email" required>
+
+  <label for="level">المستوى</label>
+  <select id="level" name="level">
+    <option value="beginner">مبتدئ</option>
+    <option value="advanced">متقدم</option>
+  </select>
+
+  <label for="msg">رسالتك</label>
+  <textarea id="msg" name="msg" rows="4"></textarea>
+
+  <button type="submit">إرسال</button>
+</form>`],
+ ['ul',[`اربط {{label}} بالحقل عبر {{for}} و{{id}}، فيضغط الزائر على النص فيتفعّل الحقل.`,`أنواع {{input}}: text وemail وpassword وnumber وcheckbox وradio.`,`{{required}} تجعل الحقل إجبارياً، والمتصفح يتحقق منه تلقائياً.`,`{{name}} هو اسم الحقل الذي تصل به القيمة إلى الخادم.`]],
+ ['h',`الجداول`],
+ ['code',`<table>
+  <thead>
+    <tr><th>الكورس</th><th>المدة</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>HTML</td><td>18 ساعة</td></tr>
+    <tr><td>CSS</td><td>12 ساعة</td></tr>
+  </tbody>
+</table>`],
+ ['tip',`الجداول للبيانات فقط. لا تستخدمها لتقسيم شكل الصفحة، فهذا دور Flexbox وGrid.`],
+ ['task',`اعمل نموذج تسجيل فيه: اسم، بريد، كلمة مرور، واختيار مستوى. ثم جدولاً يعرض مواعيدك الأسبوعية.`]
+]},
+{ video:'', blocks:[
+ ['p',`CSS يربط تنسيقاً بعنصر عبر محدد (Selector) ثم مجموعة خصائص بين قوسين:`],
+ ['code',`h1 {
+  color: #0ea5e9;
+  font-size: 2rem;
+}
+.card {
+  background: #111c33;
+  padding: 16px;
+  border-radius: 12px;
+}
+#main-title { text-align: center; }`],
+ ['ul',[`محدد العنصر مثل {{h1}}: يطبَّق على كل العناصر من هذا النوع.`,`محدد الكلاس مثل {{.card}}: يطبَّق على أي عنصر يحمل {{class="card"}}، ويمكن تكراره.`,`محدد المعرّف مثل {{#main-title}}: لعنصر واحد فقط، ولا يتكرر.`]],
+ ['h',`كيف تضيف CSS للصفحة؟`],
+ ['p',`أفضل طريقة هي ملف خارجي تربطه داخل {{head}}:`],
+ ['code',`<link rel="stylesheet" href="style.css">`],
+ ['h',`صندوق العنصر (Box Model)`],
+ ['p',`كل عنصر في الصفحة صندوق من أربع طبقات: المحتوى، ثم {{padding}} (مسافة داخلية)، ثم {{border}} (حد)، ثم {{margin}} (مسافة خارجية).`],
+ ['code',`.box {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #0ea5e9;
+  margin: 16px auto;
+  box-sizing: border-box;
+}`],
+ ['tip',`ابدأ كل مشروع بهذا السطر لتسهيل الحسابات: * { box-sizing: border-box; margin: 0; }`],
+ ['task',`صمّم بطاقة (card) بخلفية داكنة وحواف مدورة وعنوان ملوّن وفقرة، ثم وسّطها في الصفحة باستخدام margin.`]
+]},
+{ video:'', blocks:[
+ ['p',`Flexbox يرتب العناصر في صف أو عمود ويوزع المساحة بينها بسهولة. يكفي أن تكتب {{display: flex}} على العنصر الأب:`],
+ ['code',`.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}`],
+ ['ul',[`{{flex-direction}}: اتجاه العناصر، صف (row) أو عمود (column).`,`{{justify-content}}: التوزيع على المحور الرئيسي، مثل center وspace-between وspace-around.`,`{{align-items}}: المحاذاة على المحور العمودي، مثل center وstretch.`,`{{gap}}: مسافة بين العناصر.`,`{{flex-wrap: wrap}}: ينزل العنصر لسطر جديد عند ضيق المساحة.`]],
+ ['h',`توسيط عنصر في منتصف الصفحة`],
+ ['code',`.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}`],
+ ['h',`توزيع المساحة بين عنصرين`],
+ ['code',`.sidebar { flex: 0 0 250px; }
+.content { flex: 1; }`],
+ ['p',`الشريط الجانبي عرضه ثابت 250px، والمحتوى يأخذ كل المساحة المتبقية.`],
+ ['tip',`Flexbox مناسب للتوزيع على محور واحد (صف أو عمود). للتوزيع على محورين معاً استخدم Grid، وهو الدرس القادم.`],
+ ['task',`ابنِ شريط تنقل: الشعار على اليمين والروابط على اليسار. ثم صفاً من ثلاث بطاقات متساوية العرض بينها فراغ.`]
+]},
+{ video:'', blocks:[
+ ['p',`CSS Grid يقسّم المساحة إلى أعمدة وصفوف، وهو الأنسب لتخطيط الصفحات والمعارض:`],
+ ['code',`.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}`],
+ ['p',`الوحدة {{fr}} تعني جزءاً من المساحة المتاحة. هنا ثلاثة أعمدة متساوية.`],
+ ['h',`شبكة متجاوبة بدون Media Queries`],
+ ['code',`.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}`],
+ ['p',`كل عمود عرضه 250px على الأقل. إذا ضاقت الشاشة ينزل العنصر تلقائياً لسطر جديد، فتحصل على تصميم متجاوب بسطر واحد.`],
+ ['h',`تقسيم الصفحة بالمناطق`],
+ ['code',`.layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-areas:
+    "header header"
+    "side   main"
+    "footer footer";
+}
+header { grid-area: header; }
+aside  { grid-area: side; }
+main   { grid-area: main; }
+footer { grid-area: footer; }`],
+ ['tip',`قاعدة بسيطة: Flexbox للمكوّنات الصغيرة (شريط تنقل، أزرار)، وGrid لتخطيط الصفحة والمعارض.`],
+ ['task',`اعمل معرضاً من 6 بطاقات يعرض 3 أعمدة على الكمبيوتر، ويتحول تلقائياً إلى عمود واحد على الموبايل.`]
+]},
+{ video:'', blocks:[
+ ['p',`أكثر من نصف زوار المواقع يدخلون من الموبايل، فلازم تظهر صفحتك بشكل جيد على كل الشاشات. أول شرط هو هذا السطر داخل {{head}}:`],
+ ['code',`<meta name="viewport" content="width=device-width, initial-scale=1.0">`],
+ ['h',`Media Queries`],
+ ['p',`تطبّق تنسيقاً مختلفاً حسب عرض الشاشة:`],
+ ['code',`.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 768px) {
+  .cards { grid-template-columns: 1fr; }
+}`],
+ ['h',`وحدات مرنة`],
+ ['ul',[`{{rem}}: نسبة لحجم الخط الأساسي للصفحة.`,`{{%}}: نسبة لحجم العنصر الأب.`,`{{vw}} و{{vh}}: نسبة لعرض وارتفاع الشاشة.`,`{{clamp(min, ideal, max)}}: قيمة تتغير بين حد أدنى وأقصى.`]],
+ ['code',`h1 { font-size: clamp(1.6rem, 4vw, 3rem); }
+img { max-width: 100%; height: auto; }`],
+ ['tip',`صمّم للموبايل أولاً (Mobile First): ابدأ بالتنسيق الأساسي للشاشة الصغيرة، ثم أضف Media Queries للشاشات الأكبر.`],
+ ['task',`افتح صفحتك السابقة، وفعّل وضع الموبايل من أدوات المطوّر (أيقونة الهاتف في F12)، وتأكد أنها تظهر بشكل سليم على عرض 360px.`]
+]},
+{ video:'', blocks:[
+ ['p',`حان وقت تجميع كل ما تعلمته في مشروع حقيقي: صفحة هبوط (Landing Page) لمنتج أو خدمة أو حتى لنفسك كمطوّر.`],
+ ['h',`أقسام الصفحة`],
+ ['ul',[`Hero: عنوان قوي وجملة توضح الفائدة وزر دعوة للإجراء.`,`المميزات: ثلاث إلى ست بطاقات في شبكة متجاوبة.`,`آراء العملاء أو نبذة عنك.`,`دعوة أخيرة للإجراء.`,`الفوتر ومعلومات التواصل.`]],
+ ['h',`هيكل مبدئي`],
+ ['code',`<header class="hero">
+  <h1>اسم مشروعك</h1>
+  <p>جملة قصيرة توضح الفائدة</p>
+  <a href="#contact" class="btn">ابدأ الآن</a>
+</header>
+
+<section class="features">
+  <article class="card">ميزة 1</article>
+  <article class="card">ميزة 2</article>
+  <article class="card">ميزة 3</article>
+</section>
+
+<footer id="contact">تواصل معنا</footer>`],
+ ['code',`.hero {
+  min-height: 80vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.features {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  padding: 40px 5%;
+}`],
+ ['h',`خطوات التنفيذ`],
+ ['ul',[`اختر فكرة وارسم تخطيطاً بسيطاً على ورقة.`,`ابنِ هيكل HTML بعناصر دلالية.`,`نسّق الصفحة بـ CSS.`,`اجعلها متجاوبة وجرّبها على الموبايل.`,`انشرها مجاناً: ارفع الملفات على GitHub ثم من Settings اختر Pages.`]],
+ ['tip',`قبل النشر راجع: هل لكل صورة {{alt}}؟ هل للصفحة {{title}}؟ هل تعمل جيداً على الموبايل؟`],
+ ['task',`أكمل الصفحة وانشرها على GitHub Pages، ثم شاركها مع أصدقائك وخذ رأيهم. هذا أول مشروع في معرض أعمالك.`]
+]}
+]
+};
+</script>
+
 <!-- ===== app.js ===== -->
 <script>
 /* ====== Asker Academy - التطبيق الرئيسي ====== */
 "use strict";
 
 /* ---------- حالة المستخدم (Firebase) ---------- */
-const AUTH = { ready:false, user:null, enroll:[] };
+const AUTH = { ready:false, user:null, enroll:[], paid:[] };
+const WA_ORDER = '201287044242';
 window.AUTH = AUTH;
 const currentUser = ()=> AUTH.user;
-const myEnrollments = ()=> AUTH.enroll;
+const myEnrollments = ()=> AUTH.enroll.filter(e=>{ const c=COURSES.find(x=>x.id===e.id); return c && (c.price===0 || AUTH.paid.includes(e.id)); });
 function authErr(e){
   const m={
     'auth/email-already-in-use':'❌ البريد ده مسجّل قبل كده. جرّب تسجيل الدخول.',
@@ -446,7 +696,15 @@ function authErr(e){
   };
   return m[e&&e.code]||'❌ حصلت مشكلة، حاول تاني بعد شوية.';
 }
-const needFb = ()=>{ if(!window.fb){ toast('الخدمة مش متاحة دلوقتي، حدّث الصفحة وجرّب تاني','bad'); return true; } return false; };
+window.fbPromise = new Promise(r=>{ window.__fbResolve = r; });
+async function needFb(){
+  if(!window.fb){ await Promise.race([window.fbPromise, new Promise(r=>setTimeout(r,12000))]); }
+  if(!window.fb){
+    toast('الخدمة مش متاحة دلوقتي'+(window.fbError?' ('+window.fbError+')':'')+'، حدّث الصفحة وجرّب تاني','bad');
+    return true;
+  }
+  return false;
+}
 
 /* ---------- أدوات مساعدة ---------- */
 const $ = s=>document.querySelector(s);
@@ -465,7 +723,7 @@ function renderAuthArea(){
         <span>${esc(u.name.split(' ')[0])}</span>
       </a>
       <button class="btn btn--danger" id="logoutBtn" style="padding:.5rem 1rem;font-size:.83rem">خروج</button>`;
-    $('#logoutBtn').onclick=async()=>{ if(needFb()) return; try{ await fb.logout(); }catch(e){} AUTH.user=null; AUTH.enroll=[]; toast('تم تسجيل الخروج. مع السلامة!'); location.hash='#/'; renderAuthArea(); route(); };
+    $('#logoutBtn').onclick=async()=>{ if(await needFb()) return; try{ await fb.logout(); }catch(e){} AUTH.user=null; AUTH.enroll=[]; AUTH.paid=[]; toast('تم تسجيل الخروج. مع السلامة!'); location.hash='#/'; renderAuthArea(); route(); };
   }else{
     area.innerHTML = `
       <a class="btn btn--ghost" href="#/login" style="padding:.55rem 1.2rem">دخول</a>
@@ -636,6 +894,9 @@ function bindCoursesPage(){
 function openCourse(id){
   const c=COURSES.find(x=>x.id===id); if(!c) return;
   const cat=catOf(c.cat); const en=myEnrollments().find(e=>e.id===id); const u=currentUser();
+  const locked = c.price>0 && !AUTH.paid.includes(c.id);
+  const waMsg = `أريد الاشتراك في كورس "${c.title}" (${c.price} ج.م)` + (u ? `\nالاسم: ${u.name}\nالإيميل: ${u.email}` : '');
+  const wa = `https://wa.me/${WA_ORDER}?text=${encodeURIComponent(waMsg)}`;
   $('#courseModalBox').innerHTML = `
     <button class="modal__close" onclick="closeModal()">✕</button>
     <div class="course-card__cover" style="background:${cat.color};height:140px;border-radius:14px;margin-bottom:1.4rem"><span style="position:relative;z-index:2">${c.icon}</span></div>
@@ -649,9 +910,11 @@ function openCourse(id){
     <div class="curriculum">
       ${c.curriculum.map(([t,d],i)=>`<div class="lesson"><i>${String(i+1).padStart(2,'0')}</i><span>${t}</span><span class="lesson__dur">${d}</span></div>`).join('')}
     </div>
+    ${ locked && !en ? `<p style="color:var(--muted);font-size:.85rem;margin-top:1rem">كورس مدفوع: ابعت طلبك على واتساب، وبعد تأكيد الدفع بنفعّله على حسابك.${u?'':' سجّل حساب الأول عشان نقدر نفعّله عليه.'}</p>` : '' }
     <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--border)">
       <div style="font-family:'Cairo';font-size:1.5rem;font-weight:900">${c.price===0?'مجاني 🎉':c.price+' ج.م'}</div>
       ${ en ? `<a class="btn btn--success" href="#/dashboard" onclick="closeModal()">✓ مسجّل — أكمل من لوحتك</a>`
+        : locked ? `<a class="btn btn--success" href="${wa}" target="_blank" rel="noopener">اطلب الكورس عبر واتساب 💬</a>`
         : u ? `<button class="btn btn--primary" onclick="enroll(${c.id})">سجّل في الكورس الآن 🚀</button>`
         : `<a class="btn btn--primary" href="#/register">سجّل حسابك وابدأ مجاناً</a>` }
     </div>`;
@@ -665,8 +928,10 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
 /* ---------- التسجيل في كورس ---------- */
 async function enroll(id){
   const u=currentUser(); if(!u){ location.hash='#/register'; return; }
+  const c0=COURSES.find(x=>x.id===id);
+  if(c0 && c0.price>0 && !AUTH.paid.includes(id)){ toast('الكورس ده مدفوع، اطلبه عبر واتساب','bad'); return; }
   if(!AUTH.enroll.find(e=>e.id===id)){
-    if(needFb()) return;
+    if(await needFb()) return;
     const c=COURSES.find(x=>x.id===id);
     const next=[...AUTH.enroll,{id:c.id, done:[]}];
     try{ await fb.saveEnroll(u.uid,next); AUTH.enroll=next; toast(`🎉 تم تسجيلك في "${c.title}" بنجاح!`); }
@@ -720,7 +985,7 @@ const emailOk = e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function markValidity(input,ok){ input.closest('.field').classList.toggle('invalid',!ok); return ok; }
 
 async function googleLogin(btn){
-  if(needFb()) return;
+  if(await needFb()) return;
   btn.disabled=true;
   try{
     await fb.google();
@@ -739,7 +1004,7 @@ function bindLogin(){
     const email=f.email.value.trim().toLowerCase(), pass=f.password.value;
     let ok = markValidity(f.email,emailOk(email)); ok = markValidity(f.password,!!pass) && ok;
     const msg=$('#formMsg');
-    if(!ok || needFb()) return;
+    if(!ok || await needFb()) return;
     const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
     try{
       await fb.login(email,pass);
@@ -760,7 +1025,7 @@ function bindRegister(){
     ok = markValidity(f.password,pass.length>=6) && ok;
     ok = markValidity(f.confirm,conf===pass && !!conf) && ok;
     const msg=$('#formMsg');
-    if(!ok || needFb()) return;
+    if(!ok || await needFb()) return;
     const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
     try{
       await fb.register(name,email,pass);
@@ -814,12 +1079,12 @@ function pageDashboard(){
             </div>
             <div class="progress-bar"><div style="width:${p}%"></div></div>
             <div style="margin-top:1rem">
-              ${ done ? `<div class="form-msg ok" style="display:block">🎓 مبروك! أكملت الكورس. شهادتك جاهزة باسم "${esc(u.name)}"</div>`
-                : c.curriculum.map(([t],i)=>`
-                <label class="lesson-check ${en.done.includes(i)?'done':''}">
-                  <input type="checkbox" ${en.done.includes(i)?'checked':''} onchange="toggleLesson(${c.id},${i},this.checked)">
-                  <span>${t}</span>
-                </label>`).join('') }
+              ${ done ? `<div class="form-msg ok" style="display:block">🎓 مبروك! أكملت الكورس. شهادتك جاهزة باسم "${esc(u.name)}"</div>` : '' }
+              ${ LESSONS[c.id]
+                  ? (()=>{ const next=c.curriculum.findIndex((_,i)=>!en.done.includes(i)); return `
+                    ${done?'':`<a class="btn btn--primary" href="#/learn/${c.id}/${next<0?0:next}" style="margin-bottom:.4rem">▶ ${en.done.length?'كمّل الكورس':'ابدأ الكورس'}</a>`}
+                    ${c.curriculum.map(([t],i)=>`<a class="lesson-check ${en.done.includes(i)?'done':''}" href="#/learn/${c.id}/${i}"><span>${en.done.includes(i)?'✓':'▶'} ${t}</span></a>`).join('')}`; })()
+                  : `<div class="form-msg" style="display:block;border:1px solid var(--border);color:var(--muted)">🚧 محتوى الكورس قيد الإعداد، هيتاح قريباً.</div>` }
             </div>
           </div>`; }).join('')
         : `<div class="empty"><div class="big">🎒</div><h3>ابدأ رحلتك التعليمية دلوقتي</h3><p style="margin:.8rem 0 1.4rem">لسه مسجّلتش في أي كورس. اختار من مكتبتنا وابدأ على طول!</p><a class="btn btn--primary" href="#/courses">تصفح الكورسات 📚</a></div>` }
@@ -828,13 +1093,65 @@ function pageDashboard(){
 }
 
 async function toggleLesson(cid,idx,checked){
-  const u=currentUser(); if(!u || needFb()) return;
+  const u=currentUser(); if(!u || await needFb()) return;
   const prev=AUTH.enroll;
   AUTH.enroll=prev.map(e=>e.id===cid ? {...e, done: checked ? [...new Set([...e.done,idx])] : e.done.filter(i=>i!==idx)} : e);
   try{ await fb.saveEnroll(u.uid,AUTH.enroll); }
   catch(err){ AUTH.enroll=prev; toast('❌ تعذر حفظ تقدمك، حاول تاني','bad'); }
   if(progressOf(cid)>=100) toast('🎓 مبروك! أكملت الكورس بالكامل');
   route();
+}
+
+/* ---------- صفحة الدرس ---------- */
+function ytId(v){ if(!v) return ''; const m=String(v).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(v)?v:''); }
+const inl = s=>esc(s).replace(/\{\{(.+?)\}\}/g,'<code>$1</code>');
+function renderBlocks(bl){
+  return bl.map(([t,v])=>{
+    if(t==='h') return `<h3>${esc(v)}</h3>`;
+    if(t==='p') return `<p>${inl(v)}</p>`;
+    if(t==='ul') return `<ul>${v.map(i=>`<li>${inl(i)}</li>`).join('')}</ul>`;
+    if(t==='code') return `<pre><code>${esc(v)}</code></pre>`;
+    if(t==='tip') return `<div class="note note--tip">💡 ${inl(v)}</div>`;
+    if(t==='task') return `<div class="note note--task">📝 <b>تمرين:</b> ${inl(v)}</div>`;
+    return '';
+  }).join('');
+}
+function pageLesson(cid,idx){
+  const wrap=h=>`<section class="section"><div class="container lesson-page">${h}</div></section>`;
+  if(!AUTH.ready) return wrap(`<div class="empty"><div class="big">⏳</div><p>جاري التحميل...</p></div>`);
+  const c=COURSES.find(x=>x.id===cid); if(!c) return page404();
+  const u=currentUser();
+  if(!u) return wrap(`<div class="empty"><div class="big">🔒</div><h3>سجّل دخولك لمتابعة الدروس</h3><div style="display:flex;gap:.8rem;justify-content:center;margin-top:1.2rem"><a class="btn btn--primary" href="#/login">تسجيل الدخول</a><a class="btn btn--ghost" href="#/register">حساب جديد</a></div></div>`);
+  const en=myEnrollments().find(e=>e.id===cid);
+  if(!en) return wrap(`<div class="empty"><div class="big">📚</div><h3>لازم تسجّل في الكورس الأول</h3><p style="margin:.8rem 0 1.2rem">${esc(c.title)}</p><a class="btn btn--primary" href="#/courses">تصفح الكورسات</a></div>`);
+  const L=LESSONS[cid]; const l=L && L[idx];
+  if(!l) return wrap(`<div class="empty"><div class="big">🚧</div><h3>محتوى هذا الكورس قيد الإعداد</h3><a class="btn btn--ghost" href="#/dashboard" style="margin-top:1rem">رجوع للوحة التحكم</a></div>`);
+  const total=L.length, done=en.done.includes(idx), vid=ytId(l.video);
+  const title=c.curriculum[idx] ? c.curriculum[idx][0] : 'الدرس';
+  return wrap(`
+    <div class="lesson-top"><a href="#/dashboard">← ${esc(c.title)}</a><span>الدرس ${idx+1} من ${total}${done?' • ✓ مكتمل':''}</span></div>
+    <h1>${esc(title)}</h1>
+    ${ vid ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${esc(title)}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+           : `<div class="video video--empty">🎬 فيديو الدرس هيتضاف قريباً</div>` }
+    <div class="lesson-body">${renderBlocks(l.blocks)}</div>
+    <div class="lesson-nav">
+      ${ idx>0 ? `<a class="btn btn--ghost" href="#/learn/${cid}/${idx-1}">→ الدرس السابق</a>` : '<span></span>' }
+      <button class="btn btn--primary" onclick="finishLesson(${cid},${idx})">${ idx+1<total ? '✓ إنهاء الدرس والانتقال للتالي' : '🎓 إنهاء الكورس' }</button>
+    </div>`);
+}
+async function finishLesson(cid,idx){
+  const u=currentUser(); if(!u) return;
+  const en=AUTH.enroll.find(e=>e.id===cid); if(!en) return;
+  if(!en.done.includes(idx)){
+    if(await needFb()) return;
+    const prev=AUTH.enroll;
+    AUTH.enroll=prev.map(e=>e.id===cid ? {...e, done:[...new Set([...e.done,idx])]} : e);
+    try{ await fb.saveEnroll(u.uid,AUTH.enroll); }
+    catch(err){ AUTH.enroll=prev; toast('❌ تعذر حفظ تقدمك، حاول تاني','bad'); return; }
+  }
+  const n=LESSONS[cid].length;
+  if(idx+1<n) location.hash=`#/learn/${cid}/${idx+1}`;
+  else { if(progressOf(cid)>=100) toast('🎓 مبروك! أكملت الكورس بالكامل'); location.hash='#/dashboard'; route(); }
 }
 
 /* ---------- عن الأكاديمية ---------- */
@@ -894,7 +1211,7 @@ function bindContact(){
     let ok = markValidity(f.name,f.name.value.trim().length>=2);
     ok = markValidity(f.email,emailOk(f.email.value.trim())) && ok;
     ok = markValidity(f.msg,f.msg.value.trim().length>=10) && ok;
-    const msg=$('#formMsg'); if(!ok || needFb()) return;
+    const msg=$('#formMsg'); if(!ok || await needFb()) return;
     const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
     try{
       await fb.sendMessage({name:f.name.value.trim().slice(0,100), email:f.email.value.trim().slice(0,200), msg:f.msg.value.trim().slice(0,2000)});
@@ -927,6 +1244,7 @@ function route(){
   else if(path==='dashboard'){ page=pageDashboard(); navKey=''; }
   else if(path==='about'){ page=pageAbout(); navKey='about'; }
   else if(path==='contact'){ page=pageContact(); bind=bindContact; navKey='contact'; }
+  else if(path.startsWith('learn/')){ const [,cid,li]=path.split('/'); page=pageLesson(parseInt(cid,10),parseInt(li,10)); }
   else { page=page404(); }
 
   app.innerHTML=page;
@@ -974,9 +1292,17 @@ setTimeout(()=>{ if(!AUTH.ready){ AUTH.ready=true; route(); } },7000);
 
 <!-- ===== Firebase ===== -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+(async () => {
+  try{
+    const V = '10.14.1';
+    const [A, Au, F] = await Promise.all([
+      import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+      import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
+      import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)
+    ]);
+    const { initializeApp } = A;
+    const { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, GoogleAuthProvider, signInWithPopup } = Au;
+    const { getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp } = F;
 
 const firebaseConfig = {
   apiKey: "AIzaSyBxA3ZJOp-HfB0dgg7Nw9jDc4X2s8R1ies",
@@ -999,6 +1325,7 @@ async function loadUser(fu){
   catch(e){ console.warn('تعذر تحميل بيانات المستخدم', e); }
   AUTH.user = { uid:fu.uid, email:fu.email, name:(d.name || fu.displayName || fu.email.split('@')[0]), joined:(d.joined || '') };
   AUTH.enroll = Array.isArray(d.enrollments) ? d.enrollments : [];
+  AUTH.paid = Array.isArray(d.paid) ? d.paid : [];
 }
 
 window.fb = {
@@ -1010,7 +1337,7 @@ window.fb = {
       try{ await updateProfile(cred.user,{displayName:name}); }catch(e){}
       await setDoc(doc(db,'users',cred.user.uid),{ name, email, joined, enrollments:[] });
       AUTH.user = { uid:cred.user.uid, email, name, joined };
-      AUTH.enroll = [];
+      AUTH.enroll = []; AUTH.paid = [];
     } finally { busy = false; }
   },
   async login(email,pass){
@@ -1039,10 +1366,18 @@ window.fb = {
 
 onAuthStateChanged(auth, async fu=>{
   if(busy) return;
-  if(fu){ await loadUser(fu); } else { AUTH.user = null; AUTH.enroll = []; }
+  if(fu){ await loadUser(fu); } else { AUTH.user = null; AUTH.enroll = []; AUTH.paid = []; }
   AUTH.ready = true;
   window.renderAuthArea(); window.route();
 });
+
+    window.__fbResolve(true);
+  }catch(e){
+    console.error('Firebase init failed', e);
+    window.fbError = (e && (e.code || e.message)) ? String(e.code || e.message).slice(0,80) : 'unknown';
+    window.__fbResolve(false);
+  }
+})();
 </script>
 </body>
 </html>
