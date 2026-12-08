@@ -230,6 +230,7 @@ img{max-width:100%}
 .video{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--border);margin-bottom:1.6rem}
 .video iframe{width:100%;height:100%;border:0}
 .video--empty{display:grid;place-items:center;color:var(--muted);font-size:.95rem}
+.video-credit{color:var(--muted);font-size:.8rem;margin:-.6rem 0 1.4rem}
 .lesson-body h3{font-size:1.15rem;margin:1.6rem 0 .6rem}
 .lesson-body p{color:var(--text);margin-bottom:1rem}
 .lesson-body ul{padding-inline-start:1.4rem;margin-bottom:1rem;color:var(--text)}
@@ -447,7 +448,7 @@ const FAQS = [
 /* أنواع الكتل: h عنوان فرعي، p فقرة، ul قائمة، code كود، tip نصيحة، task تمرين. {{نص}} = كود داخل السطر */
 const LESSONS = {
 1: [
-{ video:'', blocks:[
+{ video:["6QAELgirvjs"], credit:'Elzero Web School', blocks:[
  ['p',`عندما تكتب عنوان موقع في المتصفح وتضغط Enter، تحدث في ثوانٍ معدودة سلسلة من الخطوات خلف الكواليس. فهمها هو أساس كل ما سنتعلمه بعد ذلك.`],
  ['h',`ماذا يحدث عند فتح موقع؟`],
  ['ul',[`المتصفح (Browser) يسأل خدمة DNS عن عنوان IP الخاص باسم الموقع مثل example.com.`,`يرسل المتصفح طلباً (Request) عبر بروتوكول HTTP أو HTTPS إلى الخادم (Server) صاحب هذا العنوان.`,`الخادم يرد (Response) بملفات الموقع: HTML وCSS وJavaScript وصور.`,`المتصفح يقرأ الملفات ويعرض الصفحة أمامك.`]],
@@ -459,7 +460,7 @@ const LESSONS = {
  ['tip',`اضغط F12 في أي موقع لفتح أدوات المطوّر. تبويب Elements يعرض كود الصفحة، وتقدر تجرّب التعديل عليه مباشرة.`],
  ['task',`افتح أي موقع، واضغط F12، واختر تبويب Elements، وغيّر نص أي عنوان بالنقر المزدوج عليه. بعد تحديث الصفحة سيعود كل شيء كما كان. فكّر: لماذا؟ (لأن التعديل حدث على نسختك أنت فقط من الصفحة.)`]
 ]},
-{ video:'', blocks:[
+{ video:["QG5aEmS9Fu0"], credit:'Elzero Web School', blocks:[
  ['p',`ملف HTML يتكوّن من عناصر (Elements) تُكتب بين أقواس مثل {{<p>}}. هذه أصغر صفحة صحيحة:`],
  ['code',`<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -494,7 +495,7 @@ const LESSONS = {
  ['tip',`اكتب الكود بمسافات منظمة (indentation). الكود المرتب أسهل في القراءة وفي اكتشاف الأخطاء.`],
  ['task',`أنشئ ملف index.html لصفحة تعريفية عنك: عنوان رئيسي، صورة، فقرة عن هواياتك، قائمة بمهاراتك، ورابط لحسابك على أي منصة.`]
 ]},
-{ video:'', blocks:[
+{ video:["inC9gWjNMJI", "SUW49Jjxvac"], credit:'Elzero Web School', blocks:[
  ['p',`النماذج (Forms) هي الطريقة التي تجمع بها بيانات من الزائر، مثل التسجيل أو التواصل:`],
  ['code',`<form action="/send" method="post">
   <label for="name">الاسم</label>
@@ -528,7 +529,7 @@ const LESSONS = {
  ['tip',`الجداول للبيانات فقط. لا تستخدمها لتقسيم شكل الصفحة، فهذا دور Flexbox وGrid.`],
  ['task',`اعمل نموذج تسجيل فيه: اسم، بريد، كلمة مرور، واختيار مستوى. ثم جدولاً يعرض مواعيدك الأسبوعية.`]
 ]},
-{ video:'', blocks:[
+{ video:["89VLfs-wpEY"], credit:'Elzero Web School', blocks:[
  ['p',`CSS يربط تنسيقاً بعنصر عبر محدد (Selector) ثم مجموعة خصائص بين قوسين:`],
  ['code',`h1 {
   color: #0ea5e9;
@@ -556,7 +557,7 @@ const LESSONS = {
  ['tip',`ابدأ كل مشروع بهذا السطر لتسهيل الحسابات: * { box-sizing: border-box; margin: 0; }`],
  ['task',`صمّم بطاقة (card) بخلفية داكنة وحواف مدورة وعنوان ملوّن وفقرة، ثم وسّطها في الصفحة باستخدام margin.`]
 ]},
-{ video:'', blocks:[
+{ video:["JkCLL1CzNZk", "_ScoBsCdJ7U"], credit:'Elzero Web School', blocks:[
  ['p',`Flexbox يرتب العناصر في صف أو عمود ويوزع المساحة بينها بسهولة. يكفي أن تكتب {{display: flex}} على العنصر الأب:`],
  ['code',`.nav {
   display: flex;
@@ -579,7 +580,7 @@ const LESSONS = {
  ['tip',`Flexbox مناسب للتوزيع على محور واحد (صف أو عمود). للتوزيع على محورين معاً استخدم Grid، وهو الدرس القادم.`],
  ['task',`ابنِ شريط تنقل: الشعار على اليمين والروابط على اليسار. ثم صفاً من ثلاث بطاقات متساوية العرض بينها فراغ.`]
 ]},
-{ video:'', blocks:[
+{ video:["gZ3XNPelC5Y", "NO4IeLSKNdw"], credit:'Elzero Web School', blocks:[
  ['p',`CSS Grid يقسّم المساحة إلى أعمدة وصفوف، وهو الأنسب لتخطيط الصفحات والمعارض:`],
  ['code',`.cards {
   display: grid;
@@ -610,7 +611,7 @@ footer { grid-area: footer; }`],
  ['tip',`قاعدة بسيطة: Flexbox للمكوّنات الصغيرة (شريط تنقل، أزرار)، وGrid لتخطيط الصفحة والمعارض.`],
  ['task',`اعمل معرضاً من 6 بطاقات يعرض 3 أعمدة على الكمبيوتر، ويتحول تلقائياً إلى عمود واحد على الموبايل.`]
 ]},
-{ video:'', blocks:[
+{ video:["F9FAcVwSV4c", "b2rWjPIZDT0"], credit:'Elzero Web School', blocks:[
  ['p',`أكثر من نصف زوار المواقع يدخلون من الموبايل، فلازم تظهر صفحتك بشكل جيد على كل الشاشات. أول شرط هو هذا السطر داخل {{head}}:`],
  ['code',`<meta name="viewport" content="width=device-width, initial-scale=1.0">`],
  ['h',`Media Queries`],
@@ -630,7 +631,7 @@ img { max-width: 100%; height: auto; }`],
  ['tip',`صمّم للموبايل أولاً (Mobile First): ابدأ بالتنسيق الأساسي للشاشة الصغيرة، ثم أضف Media Queries للشاشات الأكبر.`],
  ['task',`افتح صفحتك السابقة، وفعّل وضع الموبايل من أدوات المطوّر (أيقونة الهاتف في F12)، وتأكد أنها تظهر بشكل سليم على عرض 360px.`]
 ]},
-{ video:'', blocks:[
+{ video:["r6LhFImQxeE", "YKUkssSbVls"], credit:'Elzero Web School', blocks:[
  ['p',`حان وقت تجميع كل ما تعلمته في مشروع حقيقي: صفحة هبوط (Landing Page) لمنتج أو خدمة أو حتى لنفسك كمطوّر.`],
  ['h',`أقسام الصفحة`],
  ['ul',[`Hero: عنوان قوي وجملة توضح الفائدة وزر دعوة للإجراء.`,`المميزات: ثلاث إلى ست بطاقات في شبكة متجاوبة.`,`آراء العملاء أو نبذة عنك.`,`دعوة أخيرة للإجراء.`,`الفوتر ومعلومات التواصل.`]],
@@ -1126,12 +1127,12 @@ function pageLesson(cid,idx){
   if(!en) return wrap(`<div class="empty"><div class="big">📚</div><h3>لازم تسجّل في الكورس الأول</h3><p style="margin:.8rem 0 1.2rem">${esc(c.title)}</p><a class="btn btn--primary" href="#/courses">تصفح الكورسات</a></div>`);
   const L=LESSONS[cid]; const l=L && L[idx];
   if(!l) return wrap(`<div class="empty"><div class="big">🚧</div><h3>محتوى هذا الكورس قيد الإعداد</h3><a class="btn btn--ghost" href="#/dashboard" style="margin-top:1rem">رجوع للوحة التحكم</a></div>`);
-  const total=L.length, done=en.done.includes(idx), vid=ytId(l.video);
+  const total=L.length, done=en.done.includes(idx), vids=[].concat(l.video||[]).map(ytId).filter(Boolean);
   const title=c.curriculum[idx] ? c.curriculum[idx][0] : 'الدرس';
   return wrap(`
     <div class="lesson-top"><a href="#/dashboard">← ${esc(c.title)}</a><span>الدرس ${idx+1} من ${total}${done?' • ✓ مكتمل':''}</span></div>
     <h1>${esc(title)}</h1>
-    ${ vid ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${esc(title)}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+    ${ vids.length ? vids.map((v,n)=>`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v}" title="${esc(title)}${vids.length>1?' ('+(n+1)+')':''}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`).join('') + (l.credit ? `<p class="video-credit">🎬 الفيديو من قناة ${esc(l.credit)} على يوتيوب</p>` : '')
            : `<div class="video video--empty">🎬 فيديو الدرس هيتضاف قريباً</div>` }
     <div class="lesson-body">${renderBlocks(l.blocks)}</div>
     <div class="lesson-nav">
